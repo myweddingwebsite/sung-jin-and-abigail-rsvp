@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>RSVP &#8212; Sung Jin &amp; Abigail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;500;600&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <style>
+    /* Minimalist Modern Drapes — creme · burgundy · olive */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    :root {
+      --sage-deep: #4A1520;
+      --sage-dark:      #5E1A28;
+      --sage-green:         #7A2535;
+      --sage:         #C49A9E;
+      --sage-pale:    #F4ECE6;
+      --gold:         #77743F;
+      --gold-lt:      #B3AF78;
+      --sand:         #F1E8DA;
+      --ivory:        #FCF9F2;
+      --white:        #FFFFFF;
+      --hibiscus:     #77743F;
+      --ink:          #5E1A28;
+      --ink-mid:      rgba(94,26,40,0.82);
+      --ink-soft:     rgba(94,26,40,0.62);
+      --ink-mute:     rgba(94,26,40,0.42);
+      --line:         rgba(119,116,63,0.45);
+      --line-soft:    rgba(94,26,40,0.12);
+      --shadow-card:  0 34px 80px rgba(74,21,32,0.30), 0 10px 26px rgba(74,21,32,0.16);
+      --transition:   0.28s cubic-bezier(0.4,0,0.2,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      color: var(--ink);
+      background-color: #F2EADC;
+      background-image:
+        radial-gradient(ellipse 90% 55% at 50% -5%, rgba(255,255,255,0.85) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 60% at 0% 100%, rgba(196,154,158,0.30) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 60% at 100% 100%, rgba(179,175,120,0.30) 0%, transparent 60%),
+        linear-gradient(180deg, #F8F3EA 0%, #EDE3D2 100%);
+      background-attachment: fixed;
+      padding: 44px 16px 56px;
+      overflow-x: hidden;
+    }
+    .bg-glow { position: fixed; pointer-events: none; z-index: 0; }
+    .bg-glow-1, .bg-glow-2 { width: 340px; height: 340px; opacity: 0.55; background-repeat: no-repeat; background-size: contain; }
+    .bg-glow-1 { top: -60px; left: -90px; transform: rotate(-20deg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23A9A66E' stroke-width='1.4'%3E%3Cpath d='M20 190 Q90 110 185 20'/%3E%3Cpath d='M45 162 Q30 120 8 105 M45 162 Q80 150 98 168 M70 136 Q55 92 32 78 M70 136 Q105 128 124 146 M96 108 Q84 66 60 50 M96 108 Q130 102 150 118 M122 80 Q112 44 92 26 M122 80 Q152 76 170 90'/%3E%3C/g%3E%3C/svg%3E"); }
+    .bg-glow-2 { bottom: -70px; right: -90px; transform: rotate(160deg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23C49A9E' stroke-width='1.4'%3E%3Cpath d='M20 190 Q90 110 185 20'/%3E%3Cpath d='M45 162 Q30 120 8 105 M45 162 Q80 150 98 168 M70 136 Q55 92 32 78 M70 136 Q105 128 124 146 M96 108 Q84 66 60 50 M96 108 Q130 102 150 118 M122 80 Q112 44 92 26 M122 80 Q152 76 170 90'/%3E%3C/g%3E%3C/svg%3E"); }
+
+    /* ===== CARD ===== */
+    .card-wrap { position: relative; z-index: 2; max-width: 560px; margin: 0 auto; }
+    .card-f1 { padding: 7px; border-radius: 30px; background: linear-gradient(145deg, #9A4A57, #7A2535 42%, #5E1A28 70%, #7A2535); box-shadow: var(--shadow-card); }
+    .card-f2 { padding: 5px; border-radius: 24px; background: var(--ivory); box-shadow: inset 0 0 0 1px rgba(119,116,63,0.55); }
+    .card { position: relative; overflow: hidden; border-radius: 20px; background: var(--ivory); border: 1px solid var(--line); }
+    .card-accent-stripe, .card-ib1 { display: none; }
+
+    /* ===== HEADER ===== */
+    .card-header {
+      position: relative; z-index: 2; text-align: center;
+      padding: 46px 28px 30px;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 0%, rgba(196,154,158,0.28) 0%, transparent 70%),
+        linear-gradient(180deg, #F6F0E6 0%, var(--ivory) 100%);
+    }
+    /* ===== DRAPES ===== */
+    .card-header { padding-top: 78px; padding-left: 64px; padding-right: 64px; }
+    .drape-rod { position: absolute; top: 14px; left: 18px; right: 18px; height: 2px; z-index: 3; background: #77743F; border-radius: 2px; }
+    .drape-rod::before, .drape-rod::after { content: ''; position: absolute; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: #77743F; }
+    .drape-rod::before { left: -4px; } .drape-rod::after { right: -4px; }
+    .drape-swag { position: absolute; top: 15px; left: 0; right: 0; height: 54px; z-index: 2; pointer-events: none; }
+    .drape-swag svg { width: 100%; height: 100%; display: block; }
+    .drape-panel { position: absolute; top: 15px; bottom: 0; width: 58px; z-index: 2; pointer-events: none; }
+    .drape-panel.l { left: 0; } .drape-panel.r { right: 0; transform: scaleX(-1); }
+    .drape-panel svg { width: 100%; height: 100%; display: block; }
+
+    .grace { position: relative; z-index: 2; }
+    .grace-caps { font-family: 'Cinzel', serif; font-size: 13px; font-weight: 500; letter-spacing: 0.42em; text-indent: 0.42em; color: var(--gold); }
+    .names-line { position: relative; z-index: 2; margin: 14px 0 8px; display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 0 0.12em; }
+    .couple-name { font-family: 'Pinyon Script', cursive; font-size: clamp(36px, 9.6vw, 48px); line-height: 1.15; color: var(--sage-dark); padding: 0 0.04em 0.08em; }
+    .couple-amp  { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: clamp(22px, 5.6vw, 28px); color: var(--gold); margin: 0 0.04em; }
+    .date-block { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 14px; margin: 10px auto 4px; color: var(--sage-green); }
+    .db-side { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.24em; line-height: 1.6; text-transform: uppercase; min-width: 76px; }
+    .db-side:first-child { text-align: right; } .db-side:last-child { text-align: left; }
+    .db-bar { width: 1px; height: 40px; background: var(--gold); opacity: 0.7; }
+    .db-day { font-family: 'Cinzel', serif; font-size: 34px; font-weight: 500; line-height: 1; color: var(--sage-green); }
+    .names-rule { position: relative; z-index: 2; display: flex; align-items: center; gap: 8px; max-width: 230px; margin: 18px auto 10px; }
+    .names-rule-line-l, .names-rule-line-r { flex: 1; height: 1px; }
+    .names-rule-line-l { background: linear-gradient(90deg, transparent, var(--gold)); }
+    .names-rule-line-r { background: linear-gradient(90deg, var(--gold), transparent); }
+    .names-rule-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+    .names-rule-flower { width: 22px; height: 22px; flex-shrink: 0; }
+    .names-rule-flower svg { width: 100%; height: 100%; display: block; }
+    .header-title { position: relative; z-index: 2; display: block; font-family: 'Cinzel', serif; font-size: 22px; font-weight: 500; letter-spacing: 0.5em; text-indent: 0.5em; color: var(--sage-green); }
+
+    /* ===== BANDS ===== */
+    .tagline-band, .deadline-band {
+      position: relative; z-index: 2; text-align: center; padding: 18px 26px;
+      background: var(--sage-green);
+      border-top: 1px solid rgba(179,175,120,0.6); border-bottom: 1px solid rgba(179,175,120,0.6);
+    }
+    .tagline-text { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; line-height: 1.5; color: #F3EBD8; }
+    .tagline-text strong { display: block; font-family: 'Jost', sans-serif; font-style: normal; font-weight: 500; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #F6EAD0; margin-top: 4px; }
+    .tagline-sub { font-family: 'Jost', sans-serif; font-size: 13.5px; line-height: 1.6; color: #F6EAD0; margin-top: 8px; }
+    .deadline-band { display: flex; flex-direction: column; gap: 4px; }
+    .deadline-label { font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #F6EAD0; }
+    .deadline-date  { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 500; color: #FCF9F2; }
+
+    /* ===== FORM ===== */
+    .form-body { position: relative; z-index: 2; padding: 30px 34px 8px; }
+    .field-group { position: relative; }
+    .field-label { display: block; font-family: 'Cinzel', serif; font-size: 12px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage-green); margin-bottom: 10px; }
+    .optional-tag { font-family: 'Jost', sans-serif; letter-spacing: 0.04em; text-transform: none; font-weight: 300; color: var(--ink-soft); }
+    .field-input {
+      width: 100%; padding: 14px 16px; font-family: 'Jost', sans-serif; font-size: 16px; font-weight: 400; color: var(--ink);
+      background: var(--white); border: 1px solid rgba(94,26,40,0.22); border-radius: 12px; outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .field-input::placeholder { color: var(--ink-mute); }
+    .field-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(119,116,63,0.18); }
+    .field-input:disabled { background: var(--sage-pale); color: var(--sage-dark); font-weight: 500; -webkit-text-fill-color: var(--sage-dark); opacity: 1; }
+
+    .status-bar { display: flex; align-items: center; gap: 9px; margin-top: 12px; font-size: 13.5px; color: var(--ink-soft); }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-mute); flex-shrink: 0; }
+    .status-bar.found { color: var(--sage-green); } .status-bar.found .status-dot { background: #6B8457; }
+    .status-bar.error { color: #A4473C; } .status-bar.error .status-dot { background: #A4473C; }
+    .status-bar.suggest { color: #8C6D33; } .status-bar.suggest .status-dot { background: var(--gold); }
+
+    .suggest-box { display: none; margin-top: 12px; flex-direction: column; gap: 8px; }
+    .suggest-box.visible { display: flex; }
+    .suggest-btn { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 12px 16px; cursor: pointer;
+      background: #F7F1E8; border: 1px solid var(--line); border-radius: 12px; font-family: 'Jost', sans-serif; text-align: left; transition: background var(--transition), border-color var(--transition); }
+    .suggest-btn:hover, .suggest-btn:focus-visible { background: var(--sage-pale); border-color: var(--sage-green); outline: none; }
+    .suggest-name { font-size: 15px; font-weight: 500; color: var(--sage-dark); }
+    .suggest-go { font-size: 12px; letter-spacing: 0.08em; color: var(--gold); white-space: nowrap; }
+
+    /* ===== SEATS ===== */
+    .seat-panel { position: relative; z-index: 2; margin: 18px 34px 0; padding: 22px 18px; text-align: center; border-radius: 16px;
+      background: linear-gradient(160deg, var(--sage-dark) 0%, var(--sage-green) 100%); color: #F3EBD8; border: 1px solid rgba(179,175,120,0.55); }
+    .seat-panel-label { font-family: 'Cinzel', serif; font-size: 11.5px; letter-spacing: 0.24em; text-transform: uppercase; color: #F6EAD0; }
+    .seat-number { font-family: 'Cormorant Garamond', serif; font-size: 58px; font-weight: 500; line-height: 1.05; color: #FFFFFF; margin: 6px 0 2px; }
+    .seat-sublabel { font-size: 13px; color: rgba(243,235,216,0.85); }
+    .guest-section { position: relative; z-index: 2; padding: 0 34px; }
+    .guest-hint { font-size: 13.5px; color: var(--ink-soft); margin: -2px 0 14px; }
+    .guest-field-row { display: none; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .guest-field-row.show { display: flex; }
+    .guest-num { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 17px; color: var(--gold); width: 30px; flex-shrink: 0; text-align: right; }
+    .guest-input-wrap { flex: 1; min-width: 0; }
+    .guest-input-wrap .field-input { padding: 12px 14px; font-size: 15.5px; }
+
+    .attend-toggle { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; flex-shrink: 0; width: 84px; }
+    .attend-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .toggle-track { position: relative; width: 44px; height: 24px; border-radius: 999px; background: #C9C1B2; transition: background var(--transition); }
+    .toggle-thumb { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: transform var(--transition); }
+    .attend-toggle input:checked + .toggle-track { background: var(--sage-green); }
+    .attend-toggle input:checked + .toggle-track .toggle-thumb { transform: translateX(20px); }
+    .attend-toggle input:focus-visible + .toggle-track { box-shadow: 0 0 0 3px rgba(119,116,63,0.35); }
+    .toggle-label { font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: var(--ink-soft); text-align: center; line-height: 1.2; }
+    .attend-toggle input:checked ~ .toggle-label { color: var(--sage-green); }
+
+    .message-group { position: relative; z-index: 2; padding: 22px 34px 0; }
+    .message-input { width: 100%; min-height: 104px; resize: vertical; padding: 14px 16px; font-family: 'Jost', sans-serif; font-size: 15.5px; color: var(--ink);
+      background: var(--white); border: 1px solid rgba(94,26,40,0.22); border-radius: 12px; outline: none; transition: border-color var(--transition), box-shadow var(--transition); }
+    .message-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(119,116,63,0.18); }
+    .message-count { text-align: right; font-size: 12px; color: var(--ink-mute); margin-top: 6px; }
+
+    .btn-wrap { position: relative; z-index: 2; padding: 22px 34px 8px; }
+    .btn-submit { position: relative; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 20px; cursor: pointer;
+      font-family: 'Cinzel', serif; font-size: 14px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #FCF9F2;
+      background: linear-gradient(135deg, var(--sage-dark) 0%, var(--sage-green) 100%); border: 1px solid var(--gold); border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(74,21,32,0.25); transition: transform var(--transition), box-shadow var(--transition); }
+    .btn-submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(74,21,32,0.3); }
+    .btn-submit:focus-visible { outline: 3px solid rgba(119,116,63,0.5); outline-offset: 2px; }
+    .btn-submit:disabled { opacity: 0.7; cursor: wait; }
+    .btn-spinner { display: none; width: 15px; height: 15px; border: 2px solid rgba(251,248,241,0.35); border-top-color: #FCF9F2; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    .btn-submit.loading .btn-spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ===== NOTE ===== */
+    .note-section { position: relative; z-index: 2; padding: 28px 38px 34px; text-align: center; }
+    .note-section p { font-family: 'Cormorant Garamond', serif; font-size: 18px; line-height: 1.6; color: var(--ink-mid); margin-bottom: 14px; }
+    .note-section p:last-child { margin-bottom: 0; }
+    .note-section p strong { font-weight: 600; color: var(--sage-dark); }
+    .note-sign { font-style: italic; }
+    .note-sign .sig { display: block; font-family: 'Pinyon Script', cursive; font-style: normal; font-size: 30px; line-height: 1.3; color: var(--sage-green); margin-top: 2px; }
+    .note-sign .heart { color: var(--hibiscus); font-style: normal; }
+
+    .page-footer { position: relative; z-index: 2; text-align: center; padding: 18px 20px 30px; }
+    .page-footer p { font-family: 'Cinzel', serif; font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+
+    /* ===== FALLING PETALS & OLIVE LEAVES ===== */
+    .card > .falling-flowers { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+    .ff { position: absolute; top: -30px; width: var(--sz); height: var(--sz); opacity: 0.85;
+      animation: ffFall var(--dur) linear var(--delay) infinite; }
+    .ff svg { width: 100%; height: 100%; display: block; animation: ffSpin var(--spin) ease-in-out infinite alternate; }
+    @keyframes ffFall {
+      0%   { transform: translate(0, -30px); opacity: 0; }
+      8%   { opacity: 0.85; }
+      50%  { transform: translate(var(--sway), 50vh); }
+      92%  { opacity: 0.75; }
+      100% { transform: translate(calc(var(--sway) * -0.5), 105vh); opacity: 0; }
+    }
+    @keyframes ffSpin { from { transform: rotate(-25deg); } to { transform: rotate(35deg); } }
+    @media (prefers-reduced-motion: reduce) { .falling-flowers { display: none; } }
+
+    /* ===== MODAL (thank-you summary) ===== */
+    .modal-overlay { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 18px;
+      background: rgba(60,58,45,0.62); backdrop-filter: blur(3px); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+    .modal-overlay.active { opacity: 1; visibility: visible; }
+    .modal { position: relative; width: 100%; max-width: 440px; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+      background: var(--ivory); border-radius: 22px; border: 1px solid var(--gold); box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+      transform: translateY(14px) scale(0.98); transition: transform 0.3s; }
+    .modal-overlay.active .modal { transform: none; }
+    .modal-accent { height: 6px; flex-shrink: 0; background: linear-gradient(90deg, var(--sage-dark), var(--sage-green) 35%, var(--gold) 50%, var(--sage-green) 65%, var(--sage-dark)); }
+    .modal-scroll { overflow-y: auto; }
+    .modal-header { text-align: center; padding: 26px 24px 16px; background: linear-gradient(180deg, #F5EDE3 0%, var(--ivory) 100%); border-bottom: 1px solid var(--line); }
+    .modal-names { font-family: 'Pinyon Script', cursive; font-size: clamp(26px, 7vw, 31px); line-height: 1.2; color: var(--sage-dark); }
+    .modal-amp { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.62em; color: var(--gold); margin: 0 0.1em; }
+    .modal-tagline { display: block; margin-top: 6px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+    .modal-body { padding: 20px 26px 26px; text-align: center; }
+    .modal-title { font-family: 'Cinzel', serif; font-size: 26px; font-weight: 500; letter-spacing: 0.14em; color: var(--sage-green); }
+    .modal-message { font-family: 'Cormorant Garamond', serif; font-size: 17px; line-height: 1.55; color: var(--ink-mid); margin: 8px 0 18px; }
+    .summary-card { text-align: left; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 6px 16px; }
+    .summary-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--line-soft); }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-label { font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); padding-top: 3px; flex-shrink: 0; }
+    .summary-value { font-size: 15px; font-weight: 500; color: var(--sage-dark); text-align: right; }
+    .summary-badge { font-size: 12px; font-weight: 500; padding: 4px 11px; border-radius: 999px; }
+    .summary-badge.accept { background: #E8EDDF; color: #56683F; }
+    .summary-badge.decline { background: #F6E4DF; color: #A4473C; }
+    .summary-names { list-style: none; text-align: right; font-size: 14.5px; font-weight: 500; color: var(--sage-dark); line-height: 1.55; }
+    .summary-message { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; color: var(--ink-mid); text-align: right; white-space: pre-wrap; word-break: break-word; }
+    .modal-actions { margin-top: 20px; }
+    .btn-modal-close { width: 100%; padding: 14px 18px; cursor: pointer; font-family: 'Cinzel', serif; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+      color: #FCF9F2; background: linear-gradient(135deg, var(--sage-dark), var(--sage-green)); border: 1px solid var(--gold); border-radius: 12px; }
+    .btn-modal-close:focus-visible { outline: 3px solid rgba(119,116,63,0.5); outline-offset: 2px; }
+
+    @media (max-width: 520px) {
+      body { padding: 22px 10px 40px; }
+      .card-header { padding: 62px 30px 26px; }
+      .couple-name { font-size: clamp(30px, 8.4vw, 48px); }
+      .couple-amp { font-size: clamp(19px, 5vw, 28px); }
+      .drape-panel { width: 36px; }
+      .drape-swag { height: 40px; }
+      .form-body { padding: 26px 20px 6px; }
+      .seat-panel { margin: 16px 20px 0; }
+      .guest-section, .message-group, .btn-wrap { padding-left: 20px; padding-right: 20px; }
+      .note-section { padding: 24px 22px 34px; }
+      .guest-num { width: 24px; font-size: 15px; }
+      .attend-toggle { width: 72px; }
+      .db-side { min-width: 64px; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- ══ MAIN CARD ══ -->
+  <div class="card-wrap">
+    <div class="card-f1"><div class="card-f2"><div class="card">
+      <div class="falling-flowers" aria-hidden="true"></div>
+
+      <div class="card-header">
+        <div class="drape-rod" aria-hidden="true"></div>
+        <div class="drape-swag" aria-hidden="true"><svg viewBox="0 0 560 60" preserveAspectRatio="none">
+          <path d="M0 0 H560 V12 C500 52 360 50 280 16 C200 50 60 52 0 12Z" fill="#7A2535"/>
+          <path d="M40 16 C110 42 200 40 262 18 M298 18 C360 40 450 42 520 16" stroke="#9A4A57" stroke-width="1.2" fill="none"/>
+          <path d="M70 8 C130 26 210 26 270 10 M290 10 C350 26 430 26 490 8" stroke="#5E1A28" stroke-width="1" fill="none" opacity=".7"/>
+          <path d="M0 12 C60 52 200 50 280 16 C360 50 500 52 560 12" stroke="#77743F" stroke-width="1.4" fill="none"/>
+        </svg></div>
+        <div class="drape-panel l" aria-hidden="true"><svg viewBox="0 0 60 320" preserveAspectRatio="none"><defs><linearGradient id="dpG" x1="0" x2="1"><stop offset="0" stop-color="#5E1A28"/><stop offset=".55" stop-color="#7A2535"/><stop offset="1" stop-color="#8E3A48"/></linearGradient></defs><g class="sway">
+            <path d="M0 0 H52 C50 60 40 118 22 150 C40 190 50 260 56 320 H0Z" fill="url(#dpG)"/>
+            <path d="M14 0 C14 60 12 112 8 148 M28 0 C28 64 24 118 16 150 M40 0 C38 66 32 120 20 151" stroke="#9A4A57" stroke-width="1" fill="none" opacity=".75"/>
+            <path d="M12 156 C14 210 16 262 16 320 M24 154 C30 210 36 266 38 320" stroke="#4A1520" stroke-width="1" fill="none" opacity=".5"/>
+            <path d="M0 142 C10 140 18 144 26 150 C18 156 10 160 0 158Z" fill="#77743F"/>
+            <circle cx="25" cy="150" r="3.2" fill="#8C8950"/>
+          </g></svg></div>
+        <div class="drape-panel r" aria-hidden="true"><svg viewBox="0 0 60 320" preserveAspectRatio="none"><defs><linearGradient id="dpG2" x1="0" x2="1"><stop offset="0" stop-color="#5E1A28"/><stop offset=".55" stop-color="#7A2535"/><stop offset="1" stop-color="#8E3A48"/></linearGradient></defs><g class="sway">
+            <path d="M0 0 H52 C50 60 40 118 22 150 C40 190 50 260 56 320 H0Z" fill="url(#dpG2)"/>
+            <path d="M14 0 C14 60 12 112 8 148 M28 0 C28 64 24 118 16 150 M40 0 C38 66 32 120 20 151" stroke="#9A4A57" stroke-width="1" fill="none" opacity=".75"/>
+            <path d="M12 156 C14 210 16 262 16 320 M24 154 C30 210 36 266 38 320" stroke="#4A1520" stroke-width="1" fill="none" opacity=".5"/>
+            <path d="M0 142 C10 140 18 144 26 150 C18 156 10 160 0 158Z" fill="#77743F"/>
+            <circle cx="25" cy="150" r="3.2" fill="#8C8950"/>
+          </g></svg></div>
+
+        <p class="grace grace-caps">THE WEDDING OF</p>
+        <div class="names-line">
+          <span class="couple-name">Sung Jin</span><span class="couple-amp">&amp;</span><span class="couple-name">Abigail</span>
+        </div>
+        <div class="date-block">
+          <span class="db-side">January<br/>2027</span>
+          <span class="db-bar"></span>
+          <span class="db-day">24</span>
+          <span class="db-bar"></span>
+          <span class="db-side">Sunday</span>
+        </div>
+        <div class="names-rule">
+          <div class="names-rule-line-l"></div>
+          <div class="names-rule-dot"></div>
+          <div class="names-rule-flower" aria-hidden="true"><svg viewBox="-12 -12 24 24"><g fill="#77743F">
+            <ellipse cx="0" cy="-5.5" rx="3.4" ry="6"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="6" transform="rotate(72)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="6" transform="rotate(144)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="6" transform="rotate(216)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="6" transform="rotate(288)"/></g><circle r="2.2" fill="#7A2535"/></svg></div>
+          <div class="names-rule-dot"></div>
+          <div class="names-rule-line-r"></div>
+        </div>
+        <span class="header-title">RSVP</span>
+      </div>
+
+      <div class="tagline-band">
+        <p class="tagline-text">Your presence would mean the world to us as we celebrate the beginning of our forever.</p>
+        <p class="tagline-sub">Please take a moment to complete the RSVP form below and let us know if you&rsquo;ll be joining us on our special day.</p>
+      </div>
+
+      <div class="form-body">
+        <div class="field-group">
+          <label class="field-label" for="guestSearch">Guest Name</label>
+          <input type="text" id="guestSearch" class="field-input"
+            placeholder="Type your first name or full name"
+            autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" />
+          <div class="status-bar ready" id="statusBar" aria-live="polite">
+            <div class="status-dot"></div>
+            <span id="statusText">Ready &#8212; enter your name above</span>
+          </div>
+          <div class="suggest-box" id="suggestBox" role="list"></div>
+        </div>
+        <div class="rsvp-section" id="rsvpSection"></div>
+      </div>
+
+      <div id="seatPanel" style="display:none;">
+        <div class="seat-panel">
+          <div class="seat-panel-label">Seats Reserved In Your Honor</div>
+          <div class="seat-number" id="seatNumber">&#8212;</div>
+          <div class="seat-sublabel">guest(s) included in this invitation</div>
+        </div>
+        <div class="guest-section">
+          <div class="field-group" style="margin-top:22px;">
+            <label class="field-label">Confirm Attendance</label>
+            <p class="guest-hint">Toggle each name below to mark who will be attending.</p>
+            <div id="guestFields">
+              <div class="guest-field-row show" id="guestRow1">
+                <span class="guest-num">i.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest1" class="field-input" placeholder="Primary Guest" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" disabled /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend1" checked onchange="toggleGuestAttendance(1)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel1">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow2">
+                <span class="guest-num">ii.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest2" class="field-input" placeholder="Guest 2" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend2" checked onchange="toggleGuestAttendance(2)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel2">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow3">
+                <span class="guest-num">iii.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest3" class="field-input" placeholder="Guest 3" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend3" checked onchange="toggleGuestAttendance(3)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel3">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow4">
+                <span class="guest-num">iv.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest4" class="field-input" placeholder="Guest 4" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend4" checked onchange="toggleGuestAttendance(4)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel4">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow5">
+                <span class="guest-num">v.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest5" class="field-input" placeholder="Guest 5" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend5" checked onchange="toggleGuestAttendance(5)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel5">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow6">
+                <span class="guest-num">vi.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest6" class="field-input" placeholder="Guest 6" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend6" checked onchange="toggleGuestAttendance(6)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel6">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow7">
+                <span class="guest-num">vii.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest7" class="field-input" placeholder="Guest 7" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend7" checked onchange="toggleGuestAttendance(7)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel7">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow8">
+                <span class="guest-num">viii.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest8" class="field-input" placeholder="Guest 8" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend8" checked onchange="toggleGuestAttendance(8)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel8">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow9">
+                <span class="guest-num">ix.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest9" class="field-input" placeholder="Guest 9" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend9" checked onchange="toggleGuestAttendance(9)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel9">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow10">
+                <span class="guest-num">x.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest10" class="field-input" placeholder="Guest 10" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend10" checked onchange="toggleGuestAttendance(10)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel10">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow11">
+                <span class="guest-num">xi.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest11" class="field-input" placeholder="Guest 11" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend11" checked onchange="toggleGuestAttendance(11)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel11">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow12">
+                <span class="guest-num">xii.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest12" class="field-input" placeholder="Guest 12" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend12" checked onchange="toggleGuestAttendance(12)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel12">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow13">
+                <span class="guest-num">xiii.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest13" class="field-input" placeholder="Guest 13" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend13" checked onchange="toggleGuestAttendance(13)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel13">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow14">
+                <span class="guest-num">xiv.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest14" class="field-input" placeholder="Guest 14" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend14" checked onchange="toggleGuestAttendance(14)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel14">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow15">
+                <span class="guest-num">xv.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest15" class="field-input" placeholder="Guest 15" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend15" checked onchange="toggleGuestAttendance(15)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel15">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow16">
+                <span class="guest-num">xvi.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest16" class="field-input" placeholder="Guest 16" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend16" checked onchange="toggleGuestAttendance(16)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel16">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow17">
+                <span class="guest-num">xvii.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest17" class="field-input" placeholder="Guest 17" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend17" checked onchange="toggleGuestAttendance(17)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel17">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow18">
+                <span class="guest-num">xviii.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest18" class="field-input" placeholder="Guest 18" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend18" checked onchange="toggleGuestAttendance(18)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel18">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow19">
+                <span class="guest-num">xix.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest19" class="field-input" placeholder="Guest 19" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend19" checked onchange="toggleGuestAttendance(19)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel19">Attending</span>
+                </label>
+              </div>
+              <div class="guest-field-row" id="guestRow20">
+                <span class="guest-num">xx.</span>
+                <div class="guest-input-wrap"><input type="text" id="guest20" class="field-input" placeholder="Guest 20" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" /></div>
+                <label class="attend-toggle" title="Toggle attendance">
+                  <input type="checkbox" id="guestAttend20" checked onchange="toggleGuestAttendance(20)" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" id="guestAttendLabel20">Attending</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="message-group">
+          <label class="field-label" for="coupleMessage">Message to the Couple <span class="optional-tag">(optional)</span></label>
+          <textarea id="coupleMessage" class="message-input" maxlength="500"
+            placeholder="Share your wishes, a favorite memory, or a few words of love…"></textarea>
+          <div class="message-count"><span id="messageCount">0</span> / 500</div>
+        </div>
+        <div class="btn-wrap">
+          <button class="btn-submit" id="submitBtn" onclick="submitRSVP()">
+            <span class="btn-spinner"></span>
+            <span id="submitBtnText">Confirm RSVP</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="note-section">
+        <p>Kindly respond by <strong>December 30, 2026</strong> so we can make the necessary arrangements.</p>
+        <p>We can&rsquo;t wait to celebrate this special moment with you!</p>
+        <p class="note-sign">With love,<span class="sig">The Bride &amp; Groom <span class="heart">&#10084;&#65038;</span></span></p>
+      </div>
+
+
+    </div></div></div>
+  </div>
+
+  <!-- ══ CONFIRMATION MODAL ══ -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modalBox">
+      <div class="modal-accent"></div>
+      <div class="modal-scroll">
+        <div class="modal-header">
+          <div class="modal-names">Sung Jin<span class="modal-amp">&amp;</span>Abigail</div>
+          <span class="modal-tagline">with love &amp; gratitude &middot; 01.24.2027</span>
+        </div>
+        <div class="modal-body">
+          <h2 class="modal-title">Thank You</h2>
+          <p class="modal-message" id="modalMessage">
+            Your response has been received.<br>
+            We&rsquo;re so happy to celebrate our special day with you.
+          </p>
+          <div class="summary-card" id="summaryCard"></div>
+          <div class="modal-actions">
+            <button class="btn-modal-close" onclick="closeModal()">Back to RSVP</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       Vercel backend bridge — same call style as google.script.run:
+       server.run.withSuccessHandler(fn).withFailureHandler(fn).someFunction(args)
+       Every call is a POST to /api/rpc (see api/rpc.js).
+    ============================================================ */
+    var server = {
+      get run() {
+        var ok = null, fail = null, runner;
+        runner = new Proxy({}, { get: function (_, fnName) {
+          if (fnName === 'withSuccessHandler') return function (f) { ok = f; return runner; };
+          if (fnName === 'withFailureHandler') return function (f) { fail = f; return runner; };
+          return function () {
+            var args = Array.prototype.slice.call(arguments);
+            var headers = { 'Content-Type': 'application/json' };
+            var token = null;
+            try { token = sessionStorage.getItem('rsvpAdminToken'); } catch (e) {}
+            if (token) headers['x-admin-token'] = token;
+            fetch('/api/rpc', { method: 'POST', headers: headers, body: JSON.stringify({ fn: fnName, args: args }) })
+              .then(function (res) {
+                return res.json().catch(function () {
+              return { message: 'The server returned an unexpected response (HTTP ' + res.status + ').' };
+            }).then(function (body) {
+                  if (res.status === 401 && body.authError && window.onAdminAuthExpired) { window.onAdminAuthExpired(body.message); return; }
+                  if (!res.ok) throw new Error(body.message || ('HTTP ' + res.status));
+                  if (ok) ok(body);
+                });
+              })
+              .catch(function (err) { if (fail) fail(err); });
+          };
+        }});
+        return runner;
+      }
+    };
+    
+    var MAX_GUESTS = 20;
+    var currentGuestData = null;
+    var searchTimer = null;
+
+    var searchInput = document.getElementById('guestSearch');
+    var statusBar   = document.getElementById('statusBar');
+    var statusText  = document.getElementById('statusText');
+    var seatPanel   = document.getElementById('seatPanel');
+    var seatNumber  = document.getElementById('seatNumber');
+    var suggestBox  = document.getElementById('suggestBox');
+
+    function setStatus(msg, cls) {
+      statusText.textContent = msg;
+      statusBar.className = 'status-bar' + (cls ? ' ' + cls : '');
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+      });
+    }
+
+    /* ---------- "Did you mean" suggestions ---------- */
+    function showSuggestions(list) {
+      suggestBox.innerHTML = '';
+      list.forEach(function (name) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'suggest-btn';
+        btn.setAttribute('role', 'listitem');
+        btn.innerHTML = '<span class="suggest-name">' + esc(name) + '</span><span class="suggest-go">This is me &rsaquo;</span>';
+        btn.addEventListener('click', function () { pickSuggestion(name); });
+        suggestBox.appendChild(btn);
+      });
+      suggestBox.classList.add('visible');
+    }
+
+    function hideSuggestions() {
+      suggestBox.classList.remove('visible');
+      suggestBox.innerHTML = '';
+    }
+
+    function pickSuggestion(name) {
+      clearTimeout(searchTimer);
+      searchInput.value = name;
+      hideSuggestions();
+      seatPanel.style.display = 'none';
+      currentGuestData = null;
+      setStatus('Opening your invitation…');
+      lookupGuest(name);
+    }
+
+    var messageInput = document.getElementById('coupleMessage');
+    messageInput.addEventListener('input', function () {
+      document.getElementById('messageCount').textContent = messageInput.value.length;
+    });
+
+    function resetGuestRows() {
+      for (var i = 2; i <= MAX_GUESTS; i++) {
+        var row = document.getElementById('guestRow' + i);
+        if (row) row.classList.remove('show');
+        var input = document.getElementById('guest' + i);
+        if (input) input.value = '';
+        resetToggle(i);
+      }
+      resetToggle(1);
+    }
+
+    function resetToggle(i) {
+      var cb = document.getElementById('guestAttend' + i);
+      var lbl = document.getElementById('guestAttendLabel' + i);
+      if (cb) cb.checked = true;
+      if (lbl) lbl.textContent = 'Attending';
+    }
+
+    function toggleGuestAttendance(i) {
+      var cb = document.getElementById('guestAttend' + i);
+      var lbl = document.getElementById('guestAttendLabel' + i);
+      if (cb && lbl) lbl.textContent = cb.checked ? 'Attending' : 'Not Attending';
+    }
+
+    searchInput.addEventListener('input', function () {
+      clearTimeout(searchTimer);
+      var name = searchInput.value.trim();
+      seatPanel.style.display = 'none';
+      currentGuestData = null;
+      hideSuggestions();
+
+      if (!name) { setStatus('Ready — enter your name above'); return; }
+
+      setStatus('Searching guest list…');
+      searchTimer = setTimeout(function () { lookupGuest(name); }, 500);
+    });
+
+    function lookupGuest(name) {
+      server.run
+        .withSuccessHandler(function (res) { onLookupResult(res, name); })
+        .withFailureHandler(function () { setStatus('An error occurred while searching. Please try again.', 'error'); })
+        .getGuestData(name);
+    }
+
+    function onLookupResult(res, typedName) {
+      if (searchInput.value.trim() !== typedName) return; // stale response
+      hideSuggestions();
+
+      if (res && res.closed) {
+        setStatus(res.message || 'RSVPs are now closed.', 'error');
+        return;
+      }
+      if (res && !res.found && res.suggestions && res.suggestions.length) {
+        setStatus(res.suggestions.length === 1 ? 'Did you mean this name?' : 'Did you mean one of these names?', 'suggest');
+        showSuggestions(res.suggestions);
+        return;
+      }
+      if (!res || !res.found) {
+        setStatus('We couldn’t find that name — please check the spelling on your invitation.', 'error');
+        return;
+      }
+      if (res.alreadySubmitted) {
+        setStatus('An RSVP has already been submitted for ' + res.name + '.', 'error');
+        return;
+      }
+
+      currentGuestData = res;
+      setStatus('Invitation found — welcome, ' + res.name + '.', 'found');
+      seatNumber.textContent = res.seat;
+      seatPanel.style.display = 'block';
+      resetGuestRows();
+
+      document.getElementById('guest1').value = res.name;
+      for (var i = 2; i <= res.seat; i++) {
+        var row = document.getElementById('guestRow' + i);
+        if (row) row.classList.add('show');
+      }
+    }
+
+    function submitRSVP() {
+      if (!currentGuestData) return;
+      var btn = document.getElementById('submitBtn');
+      var btnText = document.getElementById('submitBtnText');
+      btn.disabled = true; btn.classList.add('loading'); btnText.textContent = 'Submitting…';
+
+      var mainCb = document.getElementById('guestAttend1');
+      var mainStatus = (mainCb && mainCb.checked) ? 'Joyfully Accepts' : 'Regretfully Declines';
+
+      var coupleMessage = document.getElementById('coupleMessage').value.trim().slice(0, 500);
+      var payload = {
+        action: 'submit',
+        name: currentGuestData.name,
+        mainStatus: mainStatus,
+        totalSeat: currentGuestData.seat,
+        message: coupleMessage
+      };
+
+      for (var i = 2; i <= currentGuestData.seat; i++) {
+        var input = document.getElementById('guest' + i);
+        var cb = document.getElementById('guestAttend' + i);
+        var gName = input ? input.value.trim() : '';
+        var gStatus = (cb && cb.checked) ? 'Joyfully Accepts' : 'Regretfully Declines';
+        payload['guest' + i] = gName;
+        payload['status' + i] = gStatus;
+      }
+
+      var attendingNames = [];
+      if (mainStatus === 'Joyfully Accepts') attendingNames.push(currentGuestData.name);
+      for (var k = 2; k <= currentGuestData.seat; k++) {
+        if (payload['guest' + k] && payload['status' + k] === 'Joyfully Accepts') attendingNames.push(payload['guest' + k]);
+      }
+      var summary = {
+        name: currentGuestData.name,
+        attendance: attendingNames.length ? 'Joyfully Accepts' : 'Regretfully Declines',
+        seatCount: attendingNames.length,
+        guestNames: attendingNames,
+        message: coupleMessage
+      };
+
+      server.run
+        .withSuccessHandler(function (res) {
+          btn.disabled = false; btn.classList.remove('loading'); btnText.textContent = 'Confirm RSVP';
+          if (res && res.success) {
+            showModal(res.message, summary);
+          } else {
+            setStatus((res && res.message) || 'Submission failed. Please try again.', 'error');
+          }
+        })
+        .withFailureHandler(function () {
+          btn.disabled = false; btn.classList.remove('loading'); btnText.textContent = 'Confirm RSVP';
+          setStatus('An error occurred while submitting. Please try again.', 'error');
+        })
+        .submitForm(payload);
+    }
+
+    function showModal(msg, summary) {
+      document.getElementById('modalMessage').innerHTML = 'Your response has been received.<br>' + esc(msg || 'We’re so happy to celebrate our special day with you.');
+      summary = summary || {};
+      var isAccept = summary.attendance === 'Joyfully Accepts';
+      var badge = '<span class="summary-badge ' + (isAccept ? 'accept' : 'decline') + '">' + (isAccept ? 'Joyfully Accepts' : 'Regretfully Declines') + '</span>';
+      var namesHtml = (summary.guestNames && summary.guestNames.length)
+        ? '<ul class="summary-names">' + summary.guestNames.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>'
+        : '<span class="summary-value">—</span>';
+      document.getElementById('summaryCard').innerHTML =
+        '<div class="summary-row"><span class="summary-label">Guest</span><span class="summary-value">' + esc(summary.name || '') + '</span></div>' +
+        '<div class="summary-row"><span class="summary-label">Response</span>' + badge + '</div>' +
+        '<div class="summary-row"><span class="summary-label">Attending</span><span class="summary-value">' + (summary.seatCount || 0) + '</span></div>' +
+        '<div class="summary-row"><span class="summary-label">Guest Name(s)</span>' + namesHtml + '</div>' +
+        (summary.message ? '<div class="summary-row"><span class="summary-label">Your Message</span><span class="summary-message">' + esc(summary.message) + '</span></div>' : '');
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+
+    /* "Back to RSVP" returns guests to a fresh RSVP form */
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('active');
+      setTimeout(function () { window.location.reload(); }, 400);
+    }
+    document.getElementById('modalOverlay').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+  </script>
+
+
+
+
+<script>
+(function(){
+  var box=document.querySelector('.falling-flowers'); if(!box) return;
+  var leaf='<svg viewBox="0 0 24 24"><path d="M12 1 C19 6 20 15 12 23 C4 15 5 6 12 1Z" fill="COL"/><path d="M12 3 L12 21" stroke="#FCF9F2" stroke-width=".7" opacity=".6"/></svg>';
+  var plum='<svg viewBox="-12 -12 24 24"><g fill="COL"><ellipse cx="0" cy="-5.5" rx="3.4" ry="6"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="6" transform="rotate(72)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="6" transform="rotate(144)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="6" transform="rotate(216)"/><ellipse cx="0" cy="-5.5" rx="3.4" ry="6" transform="rotate(288)"/></g><circle r="2.2" fill="#E2BE6A"/></svg>';
+  var leafCols=['#77743F','#8C8950','#A9A66E','#5F5D31'], plumCols=['#7A2535','#9A4A57','#F3E6D6'];
+  var n=window.innerWidth<540?8:12;
+  for(var i=0;i<n;i++){
+    var el=document.createElement('span'), isPlum=(i%3===0);
+    el.className='ff';
+    el.innerHTML=isPlum?plum.replace('COL',plumCols[i%plumCols.length]):leaf.replace('COL',leafCols[i%leafCols.length]);
+    el.style.left=(Math.random()*94+3).toFixed(1)+'%';
+    el.style.setProperty('--sz',(isPlum?12+Math.random()*6:11+Math.random()*9).toFixed(0)+'px');
+    el.style.setProperty('--dur',(24+Math.random()*16).toFixed(1)+'s');
+    el.style.setProperty('--delay',(-Math.random()*40).toFixed(1)+'s');
+    el.style.setProperty('--sway',(10+Math.random()*22).toFixed(0)+'px');
+    el.style.setProperty('--spin',(6+Math.random()*6).toFixed(1)+'s');
+    box.appendChild(el);
+  }
+})();
+</script>
+</body>
+</html>
