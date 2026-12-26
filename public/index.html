@@ -118,6 +118,9 @@
     .ed-time { flex: 1; max-width: 150px; }
     .ed-time-label { font-family: 'Jost', sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sage-green); }
     .ed-time-val { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--sage-green); margin-top: 2px; }
+    .ed-map { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 10px 22px; font-family: 'Jost', sans-serif; font-size: 11.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: var(--ivory); background: var(--sage-green); border: 1px solid var(--gold); border-radius: 999px; transition: background var(--transition); }
+    .ed-map:hover { background: var(--sage-dark); }
+    .ed-map svg { width: 14px; height: 14px; fill: currentColor; flex-shrink: 0; }
     .ed-divider { width: 1px; background: rgba(119,116,63,0.45); }
 
     /* ===== FORM ===== */
@@ -332,6 +335,7 @@
           <div class="ed-divider"></div>
           <div class="ed-time"><div class="ed-time-label">Ceremony Starts</div><div class="ed-time-val">3:00 PM</div></div>
         </div>
+        <a class="ed-map" href="https://www.google.com/maps/search/?api=1&amp;query=Casa+Salome+Duquit+Mabalacat+Pampanga" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>View on Google Maps</a>
       </div>
 
       <div class="form-body">
