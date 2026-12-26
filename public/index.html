@@ -107,6 +107,19 @@
     .deadline-label { font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #F6EAD0; }
     .deadline-date  { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 500; color: #FCF9F2; }
 
+
+    /* ===== EVENT DETAILS ===== */
+    .event-details { position: relative; z-index: 2; text-align: center; padding: 24px 26px 22px; background: var(--sage-pale); border-bottom: 1px solid rgba(119,116,63,0.35); }
+    .ed-label { font-family: 'Cinzel', serif; font-size: 12px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--sage-green); }
+    .ed-venue { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--ink); margin-top: 6px; line-height: 1.2; }
+    .ed-place { font-family: 'Jost', sans-serif; font-size: 13.5px; color: var(--ink-soft); margin-top: 2px; }
+    .ed-sub { font-family: 'Jost', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); margin-top: 6px; }
+    .ed-times { display: flex; justify-content: center; align-items: stretch; gap: 18px; margin-top: 16px; }
+    .ed-time { flex: 1; max-width: 150px; }
+    .ed-time-label { font-family: 'Jost', sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sage-green); }
+    .ed-time-val { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--sage-green); margin-top: 2px; }
+    .ed-divider { width: 1px; background: rgba(119,116,63,0.45); }
+
     /* ===== FORM ===== */
     .form-body { position: relative; z-index: 2; padding: 30px 34px 8px; }
     .field-group { position: relative; }
@@ -308,6 +321,17 @@
       <div class="tagline-band">
         <p class="tagline-text">Your presence would mean the world to us as we celebrate the beginning of our forever.</p>
         <p class="tagline-sub">Please take a moment to complete the RSVP form below and let us know if you&rsquo;ll be joining us on our special day.</p>
+      </div>
+
+      <div class="event-details">
+        <div class="ed-label">Ceremony &amp; Reception</div>
+        <div class="ed-venue">Casa Salome</div>
+        <div class="ed-place">Duquit, Mabalacat</div>
+        <div class="ed-times">
+          <div class="ed-time"><div class="ed-time-label">Guest Arrival</div><div class="ed-time-val">2:30 PM</div></div>
+          <div class="ed-divider"></div>
+          <div class="ed-time"><div class="ed-time-label">Ceremony Starts</div><div class="ed-time-val">3:00 PM</div></div>
+        </div>
       </div>
 
       <div class="form-body">
